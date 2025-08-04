@@ -1,0 +1,28 @@
+<h2>Student Info Dashboard</h2>
+
+
+<input [(ngModel)]="student.name" placeholder="Enter Name" />
+
+
+<button (click)="toggleStatus()">Toggle Status</button>
+
+<div *ngIf="student.isActive; else inactiveBlock">
+  
+  <p><strong>Name:</strong> {{ student.name | uppercase }}</p>
+  <p><strong>Course:</strong> {{ student.course }}</p>
+  <p><strong>Age:</strong> {{ student.age }}</p>
+  <p><strong>Joining Date:</strong> {{ student.joiningDate | date:'longDate' }}</p>
+
+  
+  <p><strong>Fees:</strong> <span [innerText]="student.fees | currency:'INR'"></span></p>
+
+  
+  <p [style.color]="student.isActive ? 'green' : 'red'">
+    <strong>Status:</strong> {{ student.isActive ? 'Active' : 'Inactive' }}
+  </p>
+</div>
+
+
+<ng-template #inactiveBlock>
+  <p style="color:red"><strong>The student is currently inactive.</strong></p>
+</ng-template>
